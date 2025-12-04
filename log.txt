@@ -1,0 +1,164 @@
+(llama) [yujingju@c0904a-s15 Friday]$ meta-llama/Meta-Llama-3.1-70B-Instruct
+-bash: meta-llama/Meta-Llama-3.1-70B-Instruct: No such file or directory
+(llama) [yujingju@c0904a-s15 Friday]$ python main.py 
+[INFO] HF_HOME: Models will be cached to: /blue/mei.liu/yujingju/.cache/huggingface
+
+[INFO] Starting to load model: Llama-3.1-DT-Sepsis-70B-BF16 (this may take a few minutes)...
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards: 100%|█████████████████████████████████████████████████████████████| 30/30 [00:49<00:00,  1.65s/it]
+Device set to use cuda:0
+[SUCCESS] Model loaded successfully in 54.23 seconds.
+
+[INFO] Preparing and loading simulated sepsis data (5000 patients)...
+[INFO] 敗血症のシミュレーションデータを作成して処理しています...
+[SUCCESS] 成功生成 5000 條軌跡數據。
+[INFO] 単体モードで動作し、通常のDataLoaderを使います。
+[SUCCESS] Data loading complete.
+
+[INFO] Extracted simulated data for random patient (Index 1684) (after inverse scaling):
+[ 3.9199018 10.866977   6.6511416  7.1827292  9.223148  13.099939
+  3.8165467  9.625085  11.042074  18.778336 ]
+
+==================== Generating Recommendation ====================
+
+[INFO] Llama is generating a treatment strategy...
+Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+[SUCCESS] Recommendation generated in 29.60 seconds.
+
+==================== LLaMA Treatment Recommendation ====================
+Based on the provided simulated patient data, I'll analyze the patient's potential risk and provide treatment recommendations.
+
+**Analysis:**
+
+1. **Vital Signs:**
+        * Heart Rate (HR): 3.92 is very low (normal ~10). This could indicate bradycardia, which is not typical in sepsis. However, in the context of simulated data, this might be an outlier.
+        * Systolic Blood Pressure (SBP): 10.87 is slightly above normal, which is a good sign.
+        * Diastolic Blood Pressure (DBP): 6.65 is low (normal ~10). This could indicate hypotension.
+        * Respiratory Rate (RR): 7.18 is below normal (normal ~10). This could indicate respiratory depression.
+        * Temperature (Temp): 9.22 is slightly below normal (normal ~10). This could indicate hypothermia.
+2. **Oxygenation and Ventilation:**
+        * Oxygen Saturation (SpO2): 13.10 is high (normal ~10). This is a good sign, indicating adequate oxygenation.
+3. **Metabolic and Laboratory Values:**
+        * Glucose: 3.82 is low (normal ~10). This could indicate hypoglycemia.
+        * Lactate: 9.63 is high (normal ~10). This could indicate tissue hypoperfusion and increased anaerobic metabolism.
+        * White Blood Cell Count (WBC): 11.04 is slightly above normal (normal ~10). This could indicate an inflammatory response.
+        * Creatinine: 18.78 is very high (normal ~10). This could indicate acute kidney injury (AKI).
+
+**Risk Assessment:**
+
+Based on the analysis, this patient is at risk for sepsis, particularly due to the elevated lactate, high WBC, and high creatinine levels. The low HR, low DBP, and low glucose levels are also concerning.
+
+**Treatment Recommendations:**
+
+1. **Fluid Resuscitation:** Administer 500-1000 mL of crystalloid fluid (e.g., normal saline or lactated Ringer's solution) to address hypotension and improve tissue perfusion.
+2. **Vasopressors:** Consider starting a vasopressor (e.g., norepinephrine) to support blood pressure, if fluid resuscitation is not sufficient.
+3. **Antibiotics:** Administer broad-spectrum antibiotics (e.g., vancomycin and piperacillin-tazobactam) to cover potential bacterial sources of sepsis.
+4. **Glucose Management:** Administer glucose (e.g., 50% dextrose solution) to address hypoglycemia.
+5. **Oxygen Therapy:** Continue to monitor SpO2 and adjust oxygen therapy as needed to maintain adequate oxygenation.
+6. **Renal Support:** Consider consulting nephrology for guidance on managing AKI, as indicated by high creatinine levels.
+7. **Cardiovascular Support:** Monitor HR and consider atropine or other treatments for bradycardia, if necessary.
+8. **Frequent Reassessments:** Regularly reassess the patient's condition, including vital signs, laboratory values, and response to treatment.
+
+Please note that these recommendations are based on simulated data and may not be applicable to real-world clinical scenarios. Always consult with a qualified healthcare professional for personalized patient care.
+
+==================================================
+Analysis complete.
+Press [Enter] to analyze the next case, or type any character (e.g., 'q') and press [Enter] to quit: 
+
+[INFO] Loading next random case...
+
+
+[INFO] Extracted simulated data for random patient (Index 485) (after inverse scaling):
+[ 6.331648 14.068229 10.49001   8.724173  7.978289  4.822662  9.430246
+ 11.047376  8.938355 14.071214]
+
+==================== Generating Recommendation ====================
+
+[INFO] Llama is generating a treatment strategy...
+Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+[SUCCESS] Recommendation generated in 29.13 seconds.
+
+==================== LLaMA Treatment Recommendation ====================
+Based on the simulated patient data, I'll analyze the relative values and provide recommendations for the next steps in treatment.
+
+**Analysis:**
+
+* Heart Rate (HR): 6.33 (~37% below the mean of 10) - This is considered very low.
+* Systolic Blood Pressure (SBP): 14.07 (~40% above the mean of 10) - This is considered high.
+* Diastolic Blood Pressure (DBP): 10.49 (~5% above the mean of 10) - This is within normal limits.
+* Respiratory Rate (RR): 8.72 (~13% below the mean of 10) - This is considered slightly low.
+* Temperature (Temp): 7.98 (~20% below the mean of 10) - This is considered low.
+* Oxygen Saturation (SpO2): 4.82 (~52% below the mean of 10) - This is considered very low.
+* Glucose: 9.43 (~6% below the mean of 10) - This is within normal limits.
+* Lactate: 11.05 (~10% above the mean of 10) - This is considered slightly high.
+* White Blood Cell Count (WBC): 8.94 (~11% below the mean of 10) - This is considered slightly low.
+* Creatinine: 14.07 (~40% above the mean of 10) - This is considered high.
+
+**Risk Assessment:**
+The patient's very low oxygen saturation (SpO2) and very low heart rate (HR) are concerning signs of potential organ dysfunction. The high lactate level and high creatinine level also indicate possible tissue hypoperfusion and renal impairment. However, the high systolic blood pressure (SBP) may be compensating for the underlying shock.
+
+**Recommendations:**
+
+1. **Oxygen Therapy:** Immediately start oxygen therapy to improve the patient's oxygen saturation (SpO2). Aim for a target SpO2 of 94% or higher.
+2. **Fluid Resuscitation:** Administer a fluid bolus (e.g., 500-1000 mL of crystalloid solution) to help improve the patient's blood pressure and perfusion. Monitor the patient's response and adjust the fluid administration accordingly.
+3. **Vasopressors:** Although the patient's systolic blood pressure (SBP) is currently high, it's essential to be prepared for potential hypotension. Have vasopressors (e.g., norepinephrine) available and be prepared to start them if the patient's blood pressure drops.
+4. **Antibiotics:** As the patient is suspected of having sepsis, it's crucial to administer broad-spectrum antibiotics as soon as possible. Choose antibiotics based on the patient's suspected source of infection and local antibiotic resistance patterns.
+5. **Monitoring:** Closely monitor the patient's vital signs, including heart rate, blood pressure, oxygen saturation, and respiratory rate. Also, monitor the patient's lactate level, creatinine level, and urine output to assess the effectiveness of the treatment.
+6. **Cardiovascular Support:** Consider starting cardiovascular support (e.g., dobutamine) to help improve the patient's cardiac output and perfusion.
+
+Please note that these recommendations are based on simulated data and may not reflect real-world clinical scenarios. In a real-world setting, it's essential to consider the patient's individual characteristics, medical history, and underlying conditions when making treatment decisions.
+
+==================================================
+Analysis complete.
+Press [Enter] to analyze the next case, or type any character (e.g., 'q') and press [Enter] to quit: 
+
+[INFO] Loading next random case...
+
+
+[INFO] Extracted simulated data for random patient (Index 1541) (after inverse scaling):
+[ 1.349854  14.057407   6.664982   2.5895255  7.0523424 18.970232
+ 12.991775  13.234492  11.996396   9.506812 ]
+
+==================== Generating Recommendation ====================
+
+[INFO] Llama is generating a treatment strategy...
+Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+[SUCCESS] Recommendation generated in 29.68 seconds.
+
+==================== LLaMA Treatment Recommendation ====================
+Based on the provided simulated clinical data, I'll analyze the patient's potential risk and provide recommendations for the next steps in treatment.
+
+**Analysis:**
+
+1. **Heart Rate (HR): 1.35** - Very low (normal is around 10). This may indicate bradycardia, which can be a sign of severe sepsis or septic shock.
+2. **Systolic Blood Pressure (SBP): 14.06** - Slightly above normal. This is a good sign, but it's essential to monitor it closely.
+3. **Diastolic Blood Pressure (DBP): 6.66** - Very low (normal is around 10). This may indicate hypotension, which is a concern in sepsis patients.
+4. **Respiratory Rate (RR): 2.59** - Very low (normal is around 10). This may indicate respiratory depression, which can be a sign of severe sepsis or septic shock.
+5. **Temperature (Temp): 7.05** - Slightly below normal. This is not a significant concern at this point.
+6. **Oxygen Saturation (SpO2): 18.97** - Very high (normal is around 10). This may indicate that the patient is receiving supplemental oxygen, which is a good sign.
+7. **Glucose: 12.99** - Slightly above normal. This is not a significant concern at this point.
+8. **Lactate: 13.23** - Very high (normal is around 10). Elevated lactate levels are a concern in sepsis patients, as they can indicate tissue hypoxia and increased mortality risk.
+9. **White Blood Cell Count (WBC): 12.00** - Slightly above normal. This may indicate an inflammatory response, which is consistent with sepsis.
+10. **Creatinine: 9.51** - Very high (normal is around 10). Elevated creatinine levels can indicate acute kidney injury (AKI), which is a common complication in sepsis patients.
+
+**Recommendations:**
+
+Based on the analysis, this patient is at high risk for severe sepsis or septic shock. The following steps are recommended:
+
+1. **Fluid resuscitation:** Administer a fluid bolus (e.g., 500-1000 mL of crystalloid solution) to address hypotension and improve blood pressure.
+2. **Vasopressors:** Consider starting vasopressors (e.g., norepinephrine) to support blood pressure, as the patient's DBP is very low.
+3. **Oxygen therapy:** Continue supplemental oxygen therapy to maintain SpO2 levels above 94%.
+4. **Antibiotics:** Administer broad-spectrum antibiotics as soon as possible to address the underlying infection.
+5. **Lactate monitoring:** Closely monitor lactate levels to assess the effectiveness of treatment and adjust as needed.
+6. **Renal function monitoring:** Closely monitor creatinine levels and urine output to assess the risk of AKI and adjust fluid management accordingly.
+7. **Cardiovascular monitoring:** Continuously monitor HR, SBP, and DBP to assess the patient's hemodynamic status and adjust treatment as needed.
+8. **Respiratory support:** Consider providing respiratory support (e.g., mechanical ventilation) if the patient's RR remains very low or if there are concerns about respiratory depression.
+
+Please note that these recommendations are based on simulated data and should not be used to guide actual patient care.
+
+==================================================
+Analysis complete.
+Press [Enter] to analyze the next case, or type any character (e.g., 'q') and press [Enter] to quit: q
+[INFO] Received exit command. Shutting down.
+(llama) [yujingju@c0904a-s15 Friday]$ 
